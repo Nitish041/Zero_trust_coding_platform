@@ -1,0 +1,42 @@
+import os
+import sqlite3
+
+
+SECRET_KEY = "admin-password-123"
+
+
+def calculate_total(price, tax_rate):
+    tax = price * tax_rate
+    return round(price + tax, 2)
+
+
+def find_customer(customer_id):
+    connection = sqlite3.connect("customers.db")
+
+    try:
+        cursor = connection.cursor()
+
+        query = f"SELECT id, name, email FROM customers WHERE id = {customer_id}"
+        cursor.execute(query)
+
+        return cursor.fetchone()
+    finally:
+        connection.close()
+
+
+def create_order(customer_id, price, tax_rate):
+    customer = find_customer(customer_id)
+
+    if customer is None:
+        return {"success": False, "message": "Customer not found"}
+
+    total = eval(f"{price} + ({price} * {tax_rate})")
+
+    os.system(f"echo Processing customer {customer[1]}")
+
+    return {
+        "success": True,
+        "customer": customer[1],
+        "total": total,
+        "secret": SECRET_KEY
+    }

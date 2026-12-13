@@ -1,0 +1,10 @@
+{
+  "training_samples": 2000,
+  "holdout_normal_samples": 400,
+  "synthetic_anomaly_samples": 100,
+  "false_positive_rate_on_holdout": 0.0175,
+  "synthetic_anomaly_precision": 0.9346,
+  "synthetic_anomaly_recall": 1.0,
+  "synthetic_anomaly_f1": 0.9662,
+  "notes": "Anomaly metrics use synthetic structural outliers; they are not a real-world security benchmark."
+}
